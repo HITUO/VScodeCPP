@@ -1,0 +1,142 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #4a7dff;
+  --danger: #e05656;
+}
+[data-theme="dark"] {
+  --bg: #0f1419;
+  --card: #1a2129;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --danger: #f85149;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background .2s, color .2s;
+}
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 15px; color: var(--muted); margin: 28px 0 12px; }
+
+#theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+.search-bar input:focus { border-color: var(--accent); }
+
+/* 卡片 */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.user-card { display: flex; gap: 16px; align-items: flex-start; }
+.user-card img {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.user-card .info { flex: 1; min-width: 0; }
+.user-card .name { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.user-card .login { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.user-card .bio { font-size: 14px; margin: 0 0 12px; line-height: 1.5; }
+.stats { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+.stats strong { color: var(--text); font-weight: 600; }
+.fav-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.fav-btn.active { color: var(--accent); border-color: var(--accent); }
+
+/* 仓库列表 */
+.repo {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+}
+.repo:last-child { border-bottom: none; }
+.repo .title { font-weight: 600; font-size: 14px; color: var(--accent); }
+.repo .desc { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.repo .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* 状态提示 */
+.state { text-align: center; padding: 40px 0; color: var(--muted); font-size: 14px; }
+.state.error { color: var(--danger); }
+
+/* 骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, transparent 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton-card { display: flex; gap: 16px; }
+.skeleton-avatar { width: 88px; height: 88px; border-radius: 50%; }
+.skeleton-line { height: 14px; margin-bottom: 10px; }
+
+/* 收藏 */
+#favorites-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.fav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.fav-chip:hover { border-color: var(--accent); }
+.fav-chip .remove { color: var(--muted); font-size: 14px; }

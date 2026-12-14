@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub 用户搜索</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>GitHub 搜索</h1>
+      <button id="theme-toggle" title="切换主题">🌙</button>
+    </header>
+
+    <div class="search-bar">
+      <input id="search-input" type="text" placeholder="输入 GitHub 用户名，如 torvalds" autocomplete="off" />
+    </div>
+
+    <main id="result"></main>
+
+    <section class="favorites">
+      <h2>收藏</h2>
+      <div id="favorites-list"></div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
