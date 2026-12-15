@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteFlow</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>NoteFlow</h1>
+        <button id="new-note" title="新建 (Ctrl+N)">＋</button>
+      </div>
+      <input id="search-input" type="search" placeholder="搜索笔记…" autocomplete="off" />
+      <nav id="note-list" class="note-list"></nav>
+      <div class="sidebar-footer">
+        <span id="sync-status" title="同步状态">●</span>
+        <button id="export-btn" title="导出 JSON">导出</button>
+        <button id="import-btn" title="导入 JSON">导入</button>
+        <input id="import-file" type="file" accept=".json" hidden />
+      </div>
+    </aside>
+    <main class="editor-pane">
+      <div class="editor-header">
+        <input id="note-title" type="text" placeholder="无标题笔记" />
+        <button id="delete-note" title="删除当前笔记">🗑</button>
+      </div>
+      <div class="editor-body">
+        <textarea id="note-content" placeholder="用 Markdown 写点什么…"></textarea>
+        <div id="note-preview" class="preview"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

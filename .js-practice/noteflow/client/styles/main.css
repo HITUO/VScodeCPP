@@ -1,0 +1,97 @@
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #4a7dff;
+  --danger: #e05656;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+.layout { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+
+/* 侧栏 */
+.sidebar {
+  display: flex; flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+}
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sidebar-header h1 { font-size: 16px; margin: 0; }
+#new-note {
+  width: 28px; height: 28px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--accent);
+  color: #fff; font-size: 16px; cursor: pointer;
+}
+#search-input {
+  padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 13px; margin-bottom: 12px; outline: none;
+}
+#search-input:focus { border-color: var(--accent); }
+
+.note-list { flex: 1; overflow-y: auto; }
+.note-item {
+  padding: 10px 12px; border-radius: 8px; cursor: pointer; margin-bottom: 4px;
+}
+.note-item:hover { background: #f0f2f6; }
+.note-item.active { background: #e8efff; }
+.note-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-preview { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sidebar-footer {
+  display: flex; align-items: center; gap: 6px;
+  padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px;
+}
+#sync-status { font-size: 16px; margin-right: auto; }
+.sidebar-footer button {
+  padding: 4px 10px; border: 1px solid var(--border);
+  border-radius: 6px; background: transparent; cursor: pointer; font-size: 12px;
+}
+.sidebar-footer button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 编辑区 */
+.editor-pane { display: flex; flex-direction: column; min-width: 0; }
+.editor-header {
+  display: flex; gap: 8px; padding: 16px 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+#note-title {
+  flex: 1; border: none; background: transparent; font-size: 20px; font-weight: 600;
+  outline: none; padding: 8px 0;
+}
+#delete-note {
+  border: none; background: transparent; cursor: pointer;
+  font-size: 16px; color: var(--muted); padding: 8px 12px;
+}
+#delete-note:hover { color: var(--danger); }
+
+.editor-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+#note-content {
+  border: none; outline: none; resize: none; padding: 20px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px; line-height: 1.7; background: transparent;
+  border-right: 1px solid var(--border);
+}
+.preview {
+  padding: 20px; overflow-y: auto; font-size: 14px; line-height: 1.7;
+}
+.preview h1 { font-size: 22px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.preview h2 { font-size: 18px; }
+.preview h3 { font-size: 16px; }
+.preview code { background: #eef0f3; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+.preview pre { background: #1e293b; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; }
+.preview pre code { background: transparent; color: inherit; padding: 0; }
+.preview a { color: var(--accent); }
+.preview blockquote { border-left: 3px solid var(--accent); margin-left: 0; padding-left: 12px; color: var(--muted); }
